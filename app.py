@@ -99,7 +99,7 @@ with col2:
     if 'recs' in dir() and len(recs) > 0:
         st.markdown(f'<div class="result-header">Because you liked "{selected}"</div>', unsafe_allow_html=True)
         for _, row in recs.iterrows():
-            stars = '★' * int(row['avg_rating'] / 2) + '☆' * (5 - int(row['avg_rating'] / 2))
+            stars = '★' * round(row['avg_rating']) + '☆' * (5 - round(row['avg_rating']))
             st.markdown(f'''
             <div class="movie-card">
                 <div class="movie-title">{row['title']}</div>
